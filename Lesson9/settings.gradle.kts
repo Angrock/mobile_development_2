@@ -20,4 +20,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Lesson9"
-include(":MovieProject")
+include(":app")
+include(":data")
+include(":domain")

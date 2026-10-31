@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "CatCare"
 include(":app")
+include(":data")
+include(":domain")

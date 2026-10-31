@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F8FAFC"
+    tools:context=".presentation.LoginActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🐾 CatCare"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#0D9488"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Авторизация через Firebase Auth"
+        android:textSize="14sp"
+        android:textColor="#64748B"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/editEmail"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:hint="Email (например, student@mirea.ru)"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:layout_marginBottom="14dp" />
+
+    <EditText
+        android:id="@+id/editPassword"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:hint="Пароль (от 6 символов)"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:background="@android:drawable/editbox_background_normal"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/buttonSignIn"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Войти в аккаунт"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:backgroundTint="#0D9488"
+        android:layout_marginBottom="10dp" />
+
+    <Button
+        android:id="@+id/buttonRegister"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Зарегистрироваться в Firebase"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:backgroundTint="#0284C7"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="или"
+        android:textColor="#94A3B8"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/buttonGuest"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Продолжить как гость"
+        android:textAllCaps="false"
+        android:textColor="#334155"
+        android:backgroundTint="#E2E8F0" />
+
+</LinearLayout>
