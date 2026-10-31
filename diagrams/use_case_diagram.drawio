@@ -1,0 +1,123 @@
+<mxfile host="app.diagrams.net" modified="2026-10-30T12:00:00.000Z" agent="Antigravity" version="24.0.0">
+  <diagram id="use_case_diagram" name="Use Case Diagram - CatCare">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- System Boundary -->
+        <mxCell id="system_box" value="Мобильное приложение &quot;CatCare&quot; (Clean Architecture)" style="shape=rect;html=1;whiteSpace=wrap;align=center;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=2;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="620" height="740" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="actor_guest" value="Гость&#xa;(Guest User)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="180" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_user" value="Авторизованный&#xa;пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="480" width="50" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization: User -> Guest -->
+        <mxCell id="gen_user_guest" value="" style="endArrow=block;endSize=12;endFill=0;html=1;strokeColor=#334155;strokeWidth=2;" edge="1" parent="1" source="actor_user" target="actor_guest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- External Systems -->
+        <mxCell id="actor_catapi" value="&lt;&lt;Service&gt;&gt;&#xa;TheCatAPI&#xa;(REST JSON)" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="210" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_db" value="&lt;&lt;Database&gt;&gt;&#xa;Локальная БД&#xa;(SQLite / Room)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="935" y="440" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_tflite" value="&lt;&lt;AI Engine&gt;&gt;&#xa;TensorFlow Lite&#xa;Classifier" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="620" width="130" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Use Cases -->
+        <!-- Auth -->
+        <mxCell id="uc_auth" value="Авторизация и регистрация" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="80" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_login" value="Вход по email/паролю" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="70" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_register" value="Регистрация пользователя" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="130" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Breeds List -->
+        <mxCell id="uc_catalog" value="Просмотр каталога пород" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="220" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_load_api" value="Запрос списка пород (JSON)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="210" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Breed Details -->
+        <mxCell id="uc_details" value="Просмотр карточки породы" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="330" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Favorites & DB -->
+        <mxCell id="uc_favorite" value="Добавление породы в избранное" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="440" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_save_db" value="Сохранение в БД (Room)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="440" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_view_favs" value="Просмотр избранных пород" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="520" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Classifier TFLite -->
+        <mxCell id="uc_classify" value="Распознавание породы по фото" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="630" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_inference" value="Инференс модели TFLite" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="620" width="170" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_save_scan" value="Сохранение истории сканирования" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="580" y="690" width="190" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Association Edges -->
+        <mxCell id="edge_guest_catalog" style="strokeColor=#0284C7;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_guest" target="uc_catalog" />
+        <mxCell id="edge_guest_details" style="strokeColor=#0284C7;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_guest" target="uc_details" />
+        <mxCell id="edge_guest_auth" style="strokeColor=#0284C7;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_guest" target="uc_auth" />
+        <mxCell id="edge_guest_classify" style="strokeColor=#0284C7;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_guest" target="uc_classify" />
+
+        <mxCell id="edge_user_favorite" style="strokeColor=#16A34A;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_user" target="uc_favorite" />
+        <mxCell id="edge_user_view_favs" style="strokeColor=#16A34A;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_user" target="uc_view_favs" />
+        <mxCell id="edge_user_classify" style="strokeColor=#16A34A;strokeWidth=1.5;html=1;" edge="1" parent="1" source="actor_user" target="uc_classify" />
+
+        <!-- Include / Extend Relations -->
+        <mxCell id="inc_auth_login" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_login" target="uc_auth" />
+        <mxCell id="inc_auth_reg" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_register" target="uc_auth" />
+
+        <mxCell id="inc_catalog_api" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_catalog" target="uc_load_api" />
+        <mxCell id="edge_api_thecatapi" style="strokeColor=#D97706;strokeWidth=1.5;html=1;" edge="1" parent="1" source="uc_load_api" target="actor_catapi" />
+
+        <mxCell id="inc_fav_db" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_favorite" target="uc_save_db" />
+        <mxCell id="edge_db_fav" style="strokeColor=#475569;strokeWidth=1.5;html=1;" edge="1" parent="1" source="uc_save_db" target="actor_db" />
+        <mxCell id="edge_db_view" style="strokeColor=#475569;strokeWidth=1.5;html=1;" edge="1" parent="1" source="uc_view_favs" target="actor_db" />
+
+        <mxCell id="inc_cls_inf" value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_classify" target="uc_inference" />
+        <mxCell id="edge_inf_tflite" style="strokeColor=#DC2626;strokeWidth=1.5;html=1;" edge="1" parent="1" source="uc_inference" target="actor_tflite" />
+        <mxCell id="ext_cls_hist" value="&lt;&lt;extend&gt;&gt;" style="dashed=1;endArrow=open;html=1;strokeColor=#475569;" edge="1" parent="1" source="uc_save_scan" target="uc_classify" />
+        <mxCell id="edge_scan_db" style="strokeColor=#475569;strokeWidth=1.5;html=1;" edge="1" parent="1" source="uc_save_scan" target="actor_db" />
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
