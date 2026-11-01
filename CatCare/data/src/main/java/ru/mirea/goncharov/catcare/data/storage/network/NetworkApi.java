@@ -1,13 +1,68 @@
 package ru.mirea.goncharov.catcare.data.storage.network;
 
+import android.util.Log;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import retrofit2.Call;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 import ru.mirea.goncharov.catcare.data.models.BreedDataModel;
 
 public class NetworkApi {
 
+    private static final String TAG = "CatCareNetworkApi";
+    public static final String BASE_URL = "https://api.thecatapi.com/";
+
+    private final TheCatApiService catApiService;
+
+    public NetworkApi() {
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl(BASE_URL)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+        this.catApiService = retrofit.create(TheCatApiService.class);
+    }
+
     public List<BreedDataModel> fetchBreedsFromJson() {
+        try {
+            Call<List<TheCatApiBreedDto>> call = catApiService.getBreeds(10);
+            Response<List<TheCatApiBreedDto>> response = call.execute();
+
+            if (response.isSuccessful() && response.body() != null && !response.body().isEmpty()) {
+                Log.d(TAG, "Retrofit API request successful: HTTP " + response.code() + ", breeds: " + response.body().size());
+                List<BreedDataModel> result = new ArrayList<>();
+                for (TheCatApiBreedDto dto : response.body()) {
+                    String imgUrl = (dto.getImage() != null && dto.getImage().getUrl() != null)
+                            ? dto.getImage().getUrl()
+                            : "https://cdn2.thecatapi.com/images/ai6loYioq.jpg";
+
+                    result.add(new BreedDataModel(
+                            dto.getId() != null ? dto.getId() : "cat_" + System.currentTimeMillis(),
+                            dto.getName() != null ? dto.getName() : "Порода кошек",
+                            dto.getTemperament() != null ? dto.getTemperament() : "Дружелюбная, игривая",
+                            dto.getOrigin() != null ? dto.getOrigin() : "Планета Земля",
+                            dto.getDescription() != null ? dto.getDescription() : "Описание породы",
+                            dto.getLifeSpan() != null ? dto.getLifeSpan() + " лет" : "12-15 лет",
+                            imgUrl
+                    ));
+                }
+                return result;
+            } else {
+                Log.w(TAG, "Retrofit response unsuccessful: HTTP " + response.code() + ", using fallback catalog");
+            }
+        } catch (IOException | RuntimeException e) {
+            Log.e(TAG, "Network request failed: " + e.getMessage() + ". Activating offline fallback catalog.", e);
+        }
+
+        // Offline / error fallback catalog
+        return getFallbackBreeds();
+    }
+
+    private List<BreedDataModel> getFallbackBreeds() {
         List<BreedDataModel> breeds = new ArrayList<>();
 
         breeds.add(new BreedDataModel(

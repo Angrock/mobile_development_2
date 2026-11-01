@@ -32,6 +32,8 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.room.runtime)
     implementation(libs.lifecycle.livedata)
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
     annotationProcessor(libs.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

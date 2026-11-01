@@ -7,6 +7,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.squareup.picasso.Picasso;
+
 import ru.mirea.goncharov.catcare.R;
 import ru.mirea.goncharov.catcare.domain.models.Breed;
 
@@ -31,6 +33,19 @@ public class BreedViewHolder extends RecyclerView.ViewHolder {
         textBreedName.setText(breed.getName());
         textBreedOriginLife.setText(String.format("Страна: %s | Жизнь: %s", breed.getOrigin(), breed.getLifeSpan()));
         textBreedTemperament.setText(String.format("Темперамент: %s", breed.getTemperament()));
+
+        // Asynchronous image loading with Picasso and caching
+        if (breed.getImageUrl() != null && !breed.getImageUrl().trim().isEmpty()) {
+            Picasso.get()
+                    .load(breed.getImageUrl())
+                    .placeholder(R.drawable.ic_cat_avatar)
+                    .error(R.drawable.ic_cat_avatar)
+                    .fit()
+                    .centerCrop()
+                    .into(imageBreedAvatar);
+        } else {
+            imageBreedAvatar.setImageResource(R.drawable.ic_cat_avatar);
+        }
 
         if (breed.isFavorite()) {
             buttonFavoriteStar.setImageResource(R.drawable.ic_star_filled);
