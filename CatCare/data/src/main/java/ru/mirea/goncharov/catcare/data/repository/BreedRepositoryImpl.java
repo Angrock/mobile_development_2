@@ -2,6 +2,8 @@ package ru.mirea.goncharov.catcare.data.repository;
 
 import android.content.Context;
 
+import androidx.lifecycle.LiveData;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -84,5 +86,12 @@ public class BreedRepositoryImpl implements BreedRepository {
         }
         breedDao.deleteById(breedId);
         return true;
+    }
+
+    /**
+     * Реактивный источник данных из базы данных Room (LiveData)
+     */
+    public LiveData<List<FavoriteBreedEntity>> getFavoritesLive() {
+        return breedDao.getAllFavoritesLive();
     }
 }

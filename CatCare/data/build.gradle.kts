@@ -31,6 +31,7 @@ dependencies {
     implementation(project(":domain"))
     implementation(libs.appcompat)
     implementation(libs.room.runtime)
+    implementation(libs.lifecycle.livedata)
     annotationProcessor(libs.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
