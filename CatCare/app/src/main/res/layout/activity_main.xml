@@ -3,130 +3,118 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
     android:background="#F8F9FA"
+    android:orientation="vertical"
+    android:padding="12dp"
     tools:context=".presentation.MainActivity">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="CatCare: Breed Guide &amp; Scanner"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="#1F2937"
         android:gravity="center"
-        android:paddingBottom="8dp" />
+        android:text="CatCare: Breed Guide &amp; Scanner"
+        android:textColor="#1F2937"
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Архитектурный каркас Clean Architecture (Контрольное задание)"
-        android:textSize="12sp"
-        android:textColor="#6B7280"
         android:gravity="center"
-        android:paddingBottom="12dp" />
+        android:paddingBottom="8dp"
+        android:text="Списки в Android: RecyclerView + LiveData + ViewModel"
+        android:textColor="#6B7280"
+        android:textSize="12sp" />
 
     <!-- Card showing user status -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="12dp"
-        android:background="#E5E7EB">
+        android:background="#E5E7EB"
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <TextView
             android:id="@+id/textUserStatus"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
             android:text="Текущий режим: ГОСТЬ"
-            android:textStyle="bold"
             android:textColor="#111827"
-            android:textSize="14sp" />
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/buttonAuthToggle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Войти в аккаунт"
-            android:textAllCaps="false" />
+            android:layout_height="36dp"
+            android:text="Выйти"
+            android:textAllCaps="false"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="12dp">
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/buttonLoadBreeds"
             android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
+            android:layout_height="38dp"
             android:layout_marginEnd="4dp"
-            android:text="Каталог пород"
-            android:textAllCaps="false" />
-
-        <Button
-            android:id="@+id/buttonTestClassifier"
-            android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:text="TFLite тест"
-            android:textAllCaps="false" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="6dp">
-
-        <Button
-            android:id="@+id/buttonSaveFavorite"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
-            android:text="+ В избранное"
-            android:textAllCaps="false" />
+            android:backgroundTint="#0D9488"
+            android:text="Каталог (Сеть)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
 
         <Button
             android:id="@+id/buttonViewFavorites"
             android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:text="Мои избранные"
-            android:textAllCaps="false" />
+            android:backgroundTint="#4338CA"
+            android:text="Избранное (БД)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/buttonTestClassifier"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:backgroundTint="#D97706"
+            android:text="TFLite AI"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
     </LinearLayout>
 
+    <!-- Info / Inference banner -->
     <TextView
+        android:id="@+id/textOutput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Вывод результатов работы Use Case:"
-        android:textStyle="bold"
-        android:textColor="#374151" />
+        android:layout_marginTop="6dp"
+        android:background="#FEF3C7"
+        android:padding="8dp"
+        android:text="Нажмите «Каталог» для загрузки списка пород через LiveData в RecyclerView."
+        android:textColor="#92400E"
+        android:textSize="12sp" />
 
-    <ScrollView
+    <!-- RecyclerView for cat breeds -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewBreeds"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
         android:layout_marginTop="6dp"
-        android:padding="8dp"
-        android:background="#FFFFFF">
-
-        <TextView
-            android:id="@+id/textOutput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Нажмите кнопку выше для вызова соответствующего Use Case архитектуры Clean Architecture."
-            android:fontFamily="monospace"
-            android:textColor="#1F2937"
-            android:textSize="13sp" />
-    </ScrollView>
+        android:layout_weight="1"
+        android:clipToPadding="false" />
 
 </LinearLayout>

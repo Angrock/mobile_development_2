@@ -2,37 +2,34 @@ package ru.mirea.goncharov.catcare.presentation;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
-
-import java.util.List;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import ru.mirea.goncharov.catcare.R;
 import ru.mirea.goncharov.catcare.domain.models.Breed;
-import ru.mirea.goncharov.catcare.domain.models.ClassificationResult;
-import ru.mirea.goncharov.catcare.domain.models.User;
+import ru.mirea.goncharov.catcare.presentation.adapters.BreedAdapter;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.CatCareViewModelFactory;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.MainViewModel;
 
 public class MainActivity extends AppCompatActivity {
 
     private MainViewModel mainViewModel;
+    private BreedAdapter breedAdapter;
 
     private TextView textUserStatus;
     private TextView textOutput;
     private Button buttonLogout;
     private Button buttonLoadBreeds;
     private Button buttonTestClassifier;
-    private Button buttonSaveFavorite;
     private Button buttonViewFavorites;
-
-    private List<Breed> currentLoadedBreeds;
+    private RecyclerView recyclerViewBreeds;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,135 +41,96 @@ public class MainActivity extends AppCompatActivity {
         buttonLogout = findViewById(R.id.buttonAuthToggle);
         buttonLoadBreeds = findViewById(R.id.buttonLoadBreeds);
         buttonTestClassifier = findViewById(R.id.buttonTestClassifier);
-        buttonSaveFavorite = findViewById(R.id.buttonSaveFavorite);
         buttonViewFavorites = findViewById(R.id.buttonViewFavorites);
+        recyclerViewBreeds = findViewById(R.id.recyclerViewBreeds);
+
+        // Настройка RecyclerView для пород кошек
+        LinearLayoutManager layoutManager = new LinearLayoutManager(this);
+        recyclerViewBreeds.setLayoutManager(layoutManager);
+        recyclerViewBreeds.addItemDecoration(new DividerItemDecoration(this, layoutManager.getOrientation()));
+
+        // Инициализация адаптера с обработчиками кликов
+        breedAdapter = new BreedAdapter(
+                breed -> {
+                    // Клик на карточку породы
+                    String info = String.format("Выбрана порода: %s (%s)\n%s",
+                            breed.getName(), breed.getOrigin(), breed.getDescription());
+                    textOutput.setText(info);
+                    Toast.makeText(MainActivity.this, breed.getName(), Toast.LENGTH_SHORT).show();
+                },
+                breed -> {
+                    // Клик на звезду избранного -> переключение в Room через ViewModel
+                    mainViewModel.toggleFavoriteBreed(breed);
+                }
+        );
+        recyclerViewBreeds.setAdapter(breedAdapter);
 
         // Инициализация ViewModel через кастомную фабрику
         CatCareViewModelFactory factory = new CatCareViewModelFactory(this);
         mainViewModel = new ViewModelProvider(this, factory).get(MainViewModel.class);
 
-        // 1. Подписка на пользователя через LiveData
-        mainViewModel.getCurrentUser().observe(this, new Observer<User>() {
-            @Override
-            public void onChanged(User user) {
-                if (user == null) {
-                    Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
-                if (user.isGuest()) {
-                    textUserStatus.setText("Режим: ГОСТЬ (ограниченный доступ)");
-                    buttonLogout.setText("Сменить аккаунт");
-                } else {
-                    textUserStatus.setText("Пользователь: " + user.getUsername() + " (" + user.getEmail() + ")");
-                    buttonLogout.setText("Выйти из аккаунта");
-                }
+        // 1. Наблюдатель за пользователем
+        mainViewModel.getCurrentUser().observe(this, user -> {
+            if (user == null) {
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+                startActivity(intent);
+                finish();
+                return;
+            }
+            if (user.isGuest()) {
+                textUserStatus.setText("Режим: ГОСТЬ (ограниченный доступ)");
+                buttonLogout.setText("Войти");
+            } else {
+                textUserStatus.setText("Пользователь: " + user.getUsername() + " (" + user.getEmail() + ")");
+                buttonLogout.setText("Выйти");
             }
         });
 
-        // 2. Подписка на MediatorLiveData (объединение NetworkApi + Room DB)
-        mainViewModel.getCatalogMediatorLiveData().observe(this, new Observer<List<Breed>>() {
-            @Override
-            public void onChanged(List<Breed> breeds) {
-                currentLoadedBreeds = breeds;
-                if (breeds == null || breeds.isEmpty()) {
-                    return;
-                }
-                StringBuilder sb = new StringBuilder("=== КАТАЛОГ ПОРОД (MediatorLiveData: NetworkApi + Room DB) ===\n\n");
-                for (Breed b : breeds) {
-                    sb.append(b.isFavorite() ? "★ " : "• ")
-                            .append(b.getName()).append(" (").append(b.getOrigin()).append(")\n")
-                            .append("  Темперамент: ").append(b.getTemperament()).append("\n")
-                            .append("  Продолжительность жизни: ").append(b.getLifeSpan()).append("\n\n");
-                }
-                textOutput.setText(sb.toString());
+        // 2. Наблюдатель за каталогом пород в MediatorLiveData (сеть + Room DB)
+        mainViewModel.getCatalogMediatorLiveData().observe(this, breeds -> {
+            if (breeds != null) {
+                breedAdapter.setItems(breeds);
             }
         });
 
-        // 3. Подписка на список избранного из Room DB
-        mainViewModel.getFavoritesListLiveData().observe(this, new Observer<List<Breed>>() {
-            @Override
-            public void onChanged(List<Breed> favs) {
-                if (favs == null || favs.isEmpty()) {
-                    textOutput.setText("В локальной базе Room пока нет избранных пород.\nНажмите '+ В избранное' для добавления.");
-                    return;
-                }
-                StringBuilder sb = new StringBuilder("=== ИЗБРАННЫЕ ПОРОДЫ ИЗ ROOM DATABASE ===\n\n");
-                for (Breed b : favs) {
-                    sb.append("★ ").append(b.getName()).append(" (").append(b.getOrigin()).append(")\n")
-                            .append("  ").append(b.getDescription()).append("\n\n");
-                }
-                textOutput.setText(sb.toString());
+        // 3. Наблюдатель за списком избранного из Room DB
+        mainViewModel.getFavoritesListLiveData().observe(this, favs -> {
+            if (favs != null) {
+                breedAdapter.setItems(favs);
             }
         });
 
-        // 4. Подписка на результат инференса TFLite классификатора
-        mainViewModel.getClassificationResult().observe(this, new Observer<ClassificationResult>() {
-            @Override
-            public void onChanged(ClassificationResult res) {
-                if (res != null) {
-                    String msg = "=== ИНФЕРЕНС TFLite КЛАССИФИКАТОРА ===\n\n" +
-                            "Порода: " + res.getLabel() + "\n" +
-                            "Уверенность нейросети: " + res.getFormattedConfidence() + "\n" +
-                            "Описание: " + res.getBreedDescription();
-                    textOutput.setText(msg);
-                }
+        // 4. Наблюдатель за результатами инференса TFLite нейросети
+        mainViewModel.getClassificationResult().observe(this, res -> {
+            if (res != null) {
+                String msg = "=== ИНФЕРЕНС TFLite КЛАССИФИКАТОРА ===\n" +
+                        "Порода: " + res.getLabel() + " | Уверенность: " + res.getFormattedConfidence() + "\n" +
+                        res.getBreedDescription();
+                textOutput.setText(msg);
             }
         });
 
-        // 5. Подписка на информационные сообщения и статусы действий
-        mainViewModel.getStatusMessage().observe(this, new Observer<String>() {
-            @Override
-            public void onChanged(String message) {
-                if (message != null) {
-                    textOutput.setText(message);
-                    Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
-                }
+        // 5. Наблюдатель за статусами действий
+        mainViewModel.getStatusMessage().observe(this, message -> {
+            if (message != null) {
+                textOutput.setText(message);
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
             }
         });
 
-        // Назначение слушателей событий UI
-        buttonLogout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mainViewModel.signOut();
-            }
+        // Обработчики кнопок
+        buttonLogout.setOnClickListener(v -> mainViewModel.signOut());
+
+        buttonLoadBreeds.setOnClickListener(v -> {
+            textOutput.setText("Загрузка полного каталога пород из NetworkApi...");
+            mainViewModel.loadCatalogFromNetwork();
         });
 
-        buttonLoadBreeds.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Запуск загрузки через ViewModel -> MediatorLiveData объединит с Room DB
-                mainViewModel.loadCatalogFromNetwork();
-            }
-        });
+        buttonViewFavorites.setOnClickListener(v -> mainViewModel.loadFavorites());
 
-        buttonTestClassifier.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                byte[] mockImage = new byte[]{1, 2, 3, 4};
-                mainViewModel.classifyImage(mockImage);
-            }
-        });
-
-        buttonSaveFavorite.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (currentLoadedBreeds != null && !currentLoadedBreeds.isEmpty()) {
-                    mainViewModel.saveBreedToFavorite(currentLoadedBreeds.get(0));
-                } else {
-                    mainViewModel.loadCatalogFromNetwork();
-                    Toast.makeText(MainActivity.this, "Загрузите породы перед сохранением", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-
-        buttonViewFavorites.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                mainViewModel.loadFavorites();
-            }
+        buttonTestClassifier.setOnClickListener(v -> {
+            byte[] mockImage = new byte[]{1, 2, 3, 4};
+            mainViewModel.classifyImage(mockImage);
         });
     }
 

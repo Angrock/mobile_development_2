@@ -81,6 +81,7 @@ public class MainViewModel extends ViewModel {
         });
 
         refreshCurrentUser();
+        loadCatalogFromNetwork();
     }
 
     private void mergeNetworkAndRoom(List<Breed> networkBreeds, List<FavoriteBreedEntity> favEntities) {
@@ -141,19 +142,32 @@ public class MainViewModel extends ViewModel {
         networkBreedsSource.setValue(breeds);
     }
 
-    public void saveBreedToFavorite(Breed breed) {
+    public void toggleFavoriteBreed(Breed breed) {
         User current = getCurrentUserUseCase.execute();
         if (current == null || current.isGuest()) {
-            statusMessageLiveData.setValue("ОТКАЗ: Гость не может сохранять в Room БД! Войдите в аккаунт.");
+            statusMessageLiveData.setValue("ОТКАЗ: Гость не может изменять избранное в Room БД! Войдите в аккаунт.");
             return;
         }
 
-        boolean success = saveFavoriteBreedUseCase.execute(breed, current);
-        if (success) {
-            statusMessageLiveData.setValue("Порода '" + breed.getName() + "' успешно сохранена в базу данных Room!");
+        if (breed.isFavorite()) {
+            boolean ok = removeFavoriteBreedUseCase.execute(breed.getId(), current);
+            if (ok) {
+                statusMessageLiveData.setValue("Порода '" + breed.getName() + "' удалена из базы данных Room!");
+            } else {
+                statusMessageLiveData.setValue("Ошибка при удалении из базы данных Room");
+            }
         } else {
-            statusMessageLiveData.setValue("Ошибка при сохранении в базу данных Room");
+            boolean ok = saveFavoriteBreedUseCase.execute(breed, current);
+            if (ok) {
+                statusMessageLiveData.setValue("Порода '" + breed.getName() + "' сохранена в базу данных Room!");
+            } else {
+                statusMessageLiveData.setValue("Ошибка при сохранении в базу данных Room");
+            }
         }
+    }
+
+    public void saveBreedToFavorite(Breed breed) {
+        toggleFavoriteBreed(breed);
     }
 
     public void loadFavorites() {
@@ -164,6 +178,11 @@ public class MainViewModel extends ViewModel {
         }
         List<Breed> favs = getFavoriteBreedsUseCase.execute(current);
         favoritesListLiveData.setValue(favs);
+        if (favs.isEmpty()) {
+            statusMessageLiveData.setValue("В базе данных Room пока нет избранных пород.");
+        } else {
+            statusMessageLiveData.setValue("Отображено " + favs.size() + " избранных пород из Room DB.");
+        }
     }
 
     public void classifyImage(byte[] imageBytes) {
