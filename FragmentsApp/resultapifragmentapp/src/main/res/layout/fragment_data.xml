@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#FAFAFA">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Передача данных: Fragment Result API"
+        android:textColor="#1B5E20"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Введите текстовые данные для отправки во всплывающий BottomSheetFragment:"
+        android:textColor="#616161"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/editTextInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Текст сообщения для Bottom Sheet"
+        android:text="Тестовое сообщение от студента Гончарова А.С."
+        android:minHeight="48dp" />
+
+    <Button
+        android:id="@+id/buttonOpenBottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="OPEN BOTTOM SHEET" />
+
+    <TextView
+        android:id="@+id/textViewFeedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="#E8F5E9"
+        android:padding="14dp"
+        android:text="Статус: диалог еще не открывался."
+        android:textColor="#2E7D32"
+        android:textSize="14sp" />
+
+</LinearLayout>

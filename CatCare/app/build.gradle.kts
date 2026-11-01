@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.lifecycle.livedata)
     implementation(libs.recyclerview)
     implementation(libs.cardview)
+    implementation(libs.fragment)
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation(libs.picasso)
