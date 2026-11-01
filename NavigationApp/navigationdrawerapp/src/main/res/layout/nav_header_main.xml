@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="176dp"
+    android:background="@color/primary_dark_teal"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+    <ImageView
+        android:id="@+id/imageViewHeader"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Header Icon"
+        android:src="@drawable/ic_menu_home"
+        app:tint="@color/accent_amber" />
+
+    <TextView
+        android:id="@+id/textHeaderTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:text="Гончаров Андрей Сергеевич"
+        android:textAppearance="@style/TextAppearance.AppCompat.Body1"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/textHeaderSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="andrey.goncharov@mirea.ru | БСБО-08-23"
+        android:textColor="#E0F2F1"
+        android:textSize="12sp" />
+
+</LinearLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/background_light">
+
+    <TextView
+        android:id="@+id/textHomeHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Цифровой архив документов"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary_dark_teal"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Электронная библиотека учебных материалов кафедры КБ-14"
+        android:textSize="14sp"
+        android:textColor="@color/text_muted"
+        android:layout_marginTop="4dp" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="@color/surface_card">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Доступные материалы практикумов"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Практика № 1: Clean Architecture и Repository\n• Практика № 2: Мультимодульность, Room и SharedPreferences\n• Практика № 3: MVVM и LiveData\n• Практика № 4: ScrollView, ListView и RecyclerView\n• Практика № 5: Retrofit и Picasso\n• Практика № 6: Fragments и Back-Stack\n• Практика № 7: Navigation Drawer и NavComponent"
+                android:textSize="13sp"
+                android:textColor="@color/text_main"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

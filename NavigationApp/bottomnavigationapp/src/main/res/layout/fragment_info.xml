@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:id="@+id/textInfoTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Учебная аналитика и прогресс"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/primary_indigo"
+        android:layout_marginTop="16dp" />
+
+    <TextView
+        android:id="@+id/textInfoSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Сводные показатели выполнения практикумов по мобильной разработке"
+        android:textSize="14sp"
+        android:textColor="@color/text_muted"
+        android:textAlignment="center"
+        android:layout_marginTop="8dp" />
+
+    <androidx.cardview.widget.CardView
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/surface_card">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Статус модулей курса"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_main" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• ПР № 1: Clean Architecture и UseCase\n• ПР № 2: Мультимодульность, Room и SharedPreferences\n• ПР № 3: MVVM и LiveData\n• ПР № 4: ScrollView, ListView и RecyclerView\n• ПР № 5: Retrofit и Picasso\n• ПР № 6: Fragments и Back-Stack\n• ПР № 7: Navigation Component и View Binding"
+                android:textSize="14sp"
+                android:textColor="@color/text_main"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

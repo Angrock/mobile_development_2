@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NavigationDrawerApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_teal</item>
+        <item name="colorPrimaryVariant">@color/primary_dark_teal</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/accent_amber</item>
+        <item name="colorOnSecondary">#000000</item>
+        <item name="android:statusBarColor">@color/primary_dark_teal</item>
+    </style>
+
+    <style name="Theme.NavigationDrawerApp.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.NavigationDrawerApp.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+</resources>

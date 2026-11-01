@@ -4,47 +4,44 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import ru.mirea.goncharov.catcare.R;
+import ru.mirea.goncharov.catcare.databinding.FragmentBreedsListBinding;
 import ru.mirea.goncharov.catcare.presentation.adapters.BreedAdapter;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.MainViewModel;
 
 public class BreedsListFragment extends Fragment {
 
+    private FragmentBreedsListBinding binding;
     private MainViewModel mainViewModel;
     private BreedAdapter breedAdapter;
-    private ProgressBar progressBar;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_breeds_list, container, false);
+        binding = FragmentBreedsListBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        progressBar = view.findViewById(R.id.progressBarBreeds);
-        RecyclerView recyclerView = view.findViewById(R.id.recyclerViewBreeds);
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.recyclerViewBreeds.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         breedAdapter = new BreedAdapter(
                 breed -> {
-                    // Navigate to BreedDetailsFragment with back-stack support
-                    getParentFragmentManager().beginTransaction()
-                            .setReorderingAllowed(true)
-                            .replace(R.id.main_fragment_container, BreedDetailsFragment.newInstance(breed.getId()))
-                            .addToBackStack("breed_details")
-                            .commit();
+                    // Navigate to BreedDetailsFragment using Jetpack Navigation action and arguments
+                    Bundle args = new Bundle();
+                    args.putString("arg_breed_id", breed.getId());
+                    Navigation.findNavController(view).navigate(R.id.action_breeds_to_details, args);
                 },
                 breed -> {
                     if (mainViewModel != null) {
@@ -52,7 +49,7 @@ public class BreedsListFragment extends Fragment {
                     }
                 }
         );
-        recyclerView.setAdapter(breedAdapter);
+        binding.recyclerViewBreeds.setAdapter(breedAdapter);
 
         mainViewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
         mainViewModel.getCatalogMediatorLiveData().observe(getViewLifecycleOwner(), breeds -> {
@@ -60,5 +57,11 @@ public class BreedsListFragment extends Fragment {
                 breedAdapter.setItems(breeds);
             }
         });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
