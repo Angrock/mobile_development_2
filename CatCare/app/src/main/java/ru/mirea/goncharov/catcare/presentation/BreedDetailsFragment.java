@@ -16,6 +16,7 @@ import com.squareup.picasso.Picasso;
 import ru.mirea.goncharov.catcare.R;
 import ru.mirea.goncharov.catcare.databinding.FragmentBreedDetailsBinding;
 import ru.mirea.goncharov.catcare.domain.models.Breed;
+import ru.mirea.goncharov.catcare.presentation.viewmodels.CatCareViewModelFactory;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.MainViewModel;
 
 public class BreedDetailsFragment extends Fragment {
@@ -38,7 +39,8 @@ public class BreedDetailsFragment extends Fragment {
 
         binding.buttonDetailBack.setOnClickListener(v -> Navigation.findNavController(v).navigateUp());
 
-        MainViewModel viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        CatCareViewModelFactory factory = new CatCareViewModelFactory(requireContext());
+        MainViewModel viewModel = new ViewModelProvider(requireActivity(), factory).get(MainViewModel.class);
         viewModel.getCatalogMediatorLiveData().observe(getViewLifecycleOwner(), breeds -> {
             if (breeds != null) {
                 for (Breed b : breeds) {

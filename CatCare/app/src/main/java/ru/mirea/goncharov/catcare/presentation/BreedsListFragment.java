@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import ru.mirea.goncharov.catcare.R;
 import ru.mirea.goncharov.catcare.databinding.FragmentBreedsListBinding;
 import ru.mirea.goncharov.catcare.presentation.adapters.BreedAdapter;
+import ru.mirea.goncharov.catcare.presentation.viewmodels.CatCareViewModelFactory;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.MainViewModel;
 
 public class BreedsListFragment extends Fragment {
@@ -51,7 +52,8 @@ public class BreedsListFragment extends Fragment {
         );
         binding.recyclerViewBreeds.setAdapter(breedAdapter);
 
-        mainViewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        CatCareViewModelFactory factory = new CatCareViewModelFactory(requireContext());
+        mainViewModel = new ViewModelProvider(requireActivity(), factory).get(MainViewModel.class);
         mainViewModel.getCatalogMediatorLiveData().observe(getViewLifecycleOwner(), breeds -> {
             if (breeds != null) {
                 breedAdapter.setItems(breeds);

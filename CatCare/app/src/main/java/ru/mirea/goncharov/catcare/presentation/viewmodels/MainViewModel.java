@@ -138,8 +138,10 @@ public class MainViewModel extends ViewModel {
     }
 
     public void loadCatalogFromNetwork() {
-        List<Breed> breeds = getBreedsListUseCase.execute();
-        networkBreedsSource.setValue(breeds);
+        new Thread(() -> {
+            List<Breed> breeds = getBreedsListUseCase.execute();
+            networkBreedsSource.postValue(breeds);
+        }).start();
     }
 
     public void toggleFavoriteBreed(Breed breed) {

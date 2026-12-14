@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import ru.mirea.goncharov.catcare.databinding.FragmentProfileBinding;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.AuthViewModel;
+import ru.mirea.goncharov.catcare.presentation.viewmodels.CatCareViewModelFactory;
 import ru.mirea.goncharov.catcare.presentation.viewmodels.MainViewModel;
 
 public class ProfileFragment extends Fragment {
@@ -32,8 +33,9 @@ public class ProfileFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        authViewModel = new ViewModelProvider(requireActivity()).get(AuthViewModel.class);
-        mainViewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        CatCareViewModelFactory factory = new CatCareViewModelFactory(requireContext());
+        authViewModel = new ViewModelProvider(requireActivity(), factory).get(AuthViewModel.class);
+        mainViewModel = new ViewModelProvider(requireActivity(), factory).get(MainViewModel.class);
 
         authViewModel.getCurrentUser().observe(getViewLifecycleOwner(), currentUser -> {
             if (currentUser != null) {
