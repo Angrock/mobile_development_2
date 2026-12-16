@@ -137,7 +137,7 @@ public class MainViewModel extends ViewModel {
         currentUserLiveData.setValue(user);
     }
 
-    public void loadCatalogFromNetwork() {
+        public void loadCatalogFromNetwork() {
         new Thread(() -> {
             List<Breed> breeds = getBreedsListUseCase.execute();
             networkBreedsSource.postValue(breeds);
@@ -188,8 +188,10 @@ public class MainViewModel extends ViewModel {
     }
 
     public void classifyImage(byte[] imageBytes) {
-        ClassificationResult result = classifyPetImageUseCase.execute(imageBytes);
-        classificationResultLiveData.setValue(result);
+        new Thread(() -> {
+            ClassificationResult result = classifyPetImageUseCase.execute(imageBytes);
+            classificationResultLiveData.postValue(result);
+        }).start();
     }
 
     public void signOut() {

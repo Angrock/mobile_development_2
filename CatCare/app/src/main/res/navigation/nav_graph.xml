@@ -27,6 +27,12 @@
     </fragment>
 
     <fragment
+        android:id="@+id/nav_classifier"
+        android:name="ru.mirea.goncharov.catcare.presentation.ClassifierFragment"
+        android:label="Распознавание (ИИ)"
+        tools:layout="@layout/fragment_classifier" />
+
+    <fragment
         android:id="@+id/nav_profile"
         android:name="ru.mirea.goncharov.catcare.presentation.ProfileFragment"
         android:label="Профиль пользователя"

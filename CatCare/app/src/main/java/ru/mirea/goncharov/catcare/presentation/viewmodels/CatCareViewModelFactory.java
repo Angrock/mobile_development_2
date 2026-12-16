@@ -52,7 +52,7 @@ public class CatCareViewModelFactory implements ViewModelProvider.Factory {
         if (modelClass.isAssignableFrom(MainViewModel.class)) {
             AuthRepository authRepository = new AuthRepositoryImpl(context);
             BreedRepositoryImpl breedRepository = new BreedRepositoryImpl(context);
-            ClassifierRepository classifierRepository = new ClassifierRepositoryImpl();
+            ClassifierRepository classifierRepository = new ClassifierRepositoryImpl(context);
 
             GetCurrentUserUseCase getCurrentUserUseCase = new GetCurrentUserUseCase(authRepository);
             SignOutUseCase signOutUseCase = new SignOutUseCase(authRepository);
